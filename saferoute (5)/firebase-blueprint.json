@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User settings, settings and profile information",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string", "description": "The target username" },
+        "email": { "type": "string", "description": "Owner email address" },
+        "homeAddress": { "type": "string", "description": "Home destination address" },
+        "workAddress": { "type": "string", "description": "Workplace destination address" },
+        "alarmSiren": { "type": "boolean", "description": "Trigger loud siren during emergencies" },
+        "autoRecordVideo": { "type": "boolean", "description": "Enable video recording during alerts" },
+        "autoShareLocation": { "type": "boolean", "description": "Broadcast coordinate telemetry" },
+        "emergencyPin": { "type": "string", "description": "4-digit recovery code" },
+        "fakeCallerName": { "type": "string", "description": "Banner caller display name" },
+        "autoTimerMinutes": { "type": "number", "description": "Arrival deadline interval" },
+        "selectedAvatar": { "type": "string", "description": "Profile mascot handle" },
+        "safetyScoreRating": { "type": "number", "description": "User experience XP rating score" },
+        "badgeLevel": { "type": "string", "enum": ["Çaylak Haritacı", "Güvenli Yolcu", "Mahalle Koruyucusu", "SafeRoute Efendisi"] }
+      },
+      "required": ["userName", "email", "emergencyPin"]
+    },
+    "EmergencyContact": {
+      "title": "EmergencyContact",
+      "description": "An emergency contact linked to the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier" },
+        "name": { "type": "string", "description": "Relative name or surname" },
+        "phone": { "type": "string", "description": "Contact telephone number" },
+        "label": { "type": "string", "enum": ["Aile", "Arkadaş", "Partner", "Diğer"] }
+      },
+      "required": ["id", "name", "phone", "label"]
+    },
+    "TripLog": {
+      "title": "TripLog",
+      "description": "Completed or canceled travel metrics logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique trip hash key" },
+        "date": { "type": "string", "description": "Human raw timestamp label" },
+        "routeName": { "type": "string", "description": "Name of the traversed route" },
+        "duration": { "type": "number", "description": "Time elapsed in minutes" },
+        "lightRatio": { "type": "number", "description": "Average light illumination fraction" },
+        "status": { "type": "string", "enum": ["completed", "canceled"] }
+      },
+      "required": ["id", "date", "routeName", "duration", "lightRatio", "status"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "A safety hazard or secure node reported on the interactive map",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique report ID" },
+        "x": { "type": "number", "description": "Grid coordinate horizontal percentage" },
+        "y": { "type": "number", "description": "Grid coordinate vertical percentage" },
+        "type": { "type": "string", "enum": ["unlit", "suspicious", "construction", "safe-spot"] },
+        "description": { "type": "string", "description": "Description details of the hazard or node" },
+        "timestamp": { "type": "string", "description": "Time reported" },
+        "upvotes": { "type": "number", "description": "Number of upvotes given by the community" },
+        "ownerId": { "type": "string", "description": "User ID of reporting scout" }
+      },
+      "required": ["id", "x", "y", "type", "description", "timestamp", "upvotes", "ownerId"]
+    },
+    "SafeSpot": {
+      "title": "SafeSpot",
+      "description": "Predefined neighborhood support spot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique spot ID" },
+        "name": { "type": "string", "description": "Name of support provider" },
+        "type": { "type": "string", "enum": ["police", "pharmacy", "market", "shelter"] },
+        "x": { "type": "number", "description": "X coordinate" },
+        "y": { "type": "number", "description": "Y coordinate" },
+        "distance": { "type": "string", "description": "Default relative distance text" },
+        "address": { "type": "string", "description": "Physical address" },
+        "phone": { "type": "string", "description": "Optional telephone" },
+        "isOpen24h": { "type": "boolean", "description": "Indicates 24/7 service availability" }
+      },
+      "required": ["id", "name", "type", "x", "y", "distance", "address", "isOpen24h"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserSettings",
+      "description": "User customizable profiles containing security details"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": "EmergencyContact",
+      "description": "Sub-collection containing user trusted local emergency contacts"
+    },
+    "/users/{userId}/triplogs/{logId}": {
+      "schema": "TripLog",
+      "description": "Sub-collection storing historical travel records"
+    },
+    "/reports/{reportId}": {
+      "schema": "SafetyReport",
+      "description": "Anonymous or public real-time neighborhood reports"
+    },
+    "/safespots/{spotId}": {
+      "schema": "SafeSpot",
+      "description": "Pre-filled or community registered secure shelters list"
+    }
+  }
+}

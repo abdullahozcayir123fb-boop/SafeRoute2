@@ -1,0 +1,6 @@
+{
+  "name": "SafeRoute",
+  "description": "Yapay zeka analizli aydınlık haritası, güvenli rota planlayıcı ve SOS acil durum yardım mobil uygulaması.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
